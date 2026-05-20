@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0d0d0d">
+<title>P&R Cloud & Restaurant — Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Nunito',sans-serif;background:#0d0d0d;color:#fff;min-height:100vh;overflow-x:hidden}
+:root{--gold:#F5A623;--card:#181818;--border:#252525}
+.header{background:linear-gradient(135deg,#111 60%,#1a1200);border-bottom:1px solid #2a2000;position:sticky;top:0;z-index:100}
+.header-top{display:flex;align-items:center;justify-content:space-between;padding:.6rem .9rem}
+.brand-block{display:flex;align-items:center;gap:.55rem}
+.brand-icon{font-size:26px;line-height:1}
+.brand-name{display:flex;flex-direction:column}
+.brand-main{font-family:'Playfair Display',serif;font-size:14px;font-weight:800;background:linear-gradient(90deg,#FFD166,#F5A623);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.1}
+.brand-sub{font-size:9px;color:#888;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;margin-top:1px}
+.brand-highlight{display:inline-flex;align-items:center;gap:3px;background:linear-gradient(135deg,#F5A623,#e8900a);color:#000;font-size:9px;font-weight:900;padding:2px 8px;border-radius:20px;letter-spacing:.3px;box-shadow:0 2px 8px #F5A62366;margin-top:3px;width:fit-content}
+.table-pill{background:#1e1a00;border:1px solid #F5A623;color:var(--gold);font-size:11px;font-weight:800;padding:5px 11px;border-radius:20px;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.cat-strip{display:flex;gap:6px;overflow-x:auto;padding:.45rem .75rem;background:#0f0f0f;border-bottom:1px solid #1e1e1e;scrollbar-width:none}
+.cat-strip::-webkit-scrollbar{display:none}
+.cat-pill{white-space:nowrap;padding:5px 13px;border-radius:20px;border:1px solid #2a2a2a;background:#181818;color:#888;font-size:12px;font-weight:700;cursor:pointer;transition:all .2s}
+.cat-pill.active{background:var(--gold);color:#000;border-color:var(--gold)}
+.hero{background:linear-gradient(135deg,#1a1200,#111);padding:.75rem .9rem;display:flex;align-items:center;gap:.65rem;border-bottom:1px solid #1e1e1e}
+.hero-emoji{font-size:38px}
+.hero-txt .rname{font-size:14px;font-weight:800;color:var(--gold);line-height:1.2}
+.hero-txt .rtag{font-size:10px;color:#777;margin-top:2px}
+.free-tag{display:inline-block;background:#052e16;border:1px solid #166534;color:#4ade80;font-size:10px;font-weight:700;padding:2px 9px;border-radius:10px;margin-top:4px}
+.leg-row{display:flex;gap:10px;margin-top:5px}
+.leg{display:flex;align-items:center;gap:3px;font-size:10px;color:#666}
+.ldot{width:9px;height:9px;border-radius:2px;border:1.5px solid}
+.section{padding:.65rem .9rem 0}
+.sec-head{display:flex;align-items:center;gap:.4rem;margin-bottom:.4rem}
+.sec-title{font-size:12px;font-weight:900;color:var(--gold);text-transform:uppercase;letter-spacing:.6px}
+.sec-line{flex:1;height:1px;background:linear-gradient(90deg,#333,transparent)}
+.sec-count{font-size:10px;background:#1e1a00;color:#F5A623;border:1px solid #333;padding:1px 7px;border-radius:10px;font-weight:700}
+.item-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:.65rem .75rem;margin-bottom:.5rem}
+.item-header{display:flex;align-items:flex-start;gap:5px;margin-bottom:2px}
+.tdot{width:10px;height:10px;border-radius:2px;border:1.5px solid;flex-shrink:0;margin-top:3px}
+.tdot.veg{background:#16a34a22;border-color:#16a34a}
+.tdot.nonveg{background:#dc262622;border-color:#dc2626}
+.iname{font-size:13px;font-weight:800;color:#f0f0f0;line-height:1.2}
+.stag{font-size:9px;font-weight:700;background:#1a0800;color:#f97316;border:1px solid #431a00;padding:1px 6px;border-radius:6px;display:inline-block;margin:2px 0 3px}
+.idesc{font-size:10px;color:#666;margin-bottom:3px;line-height:1.4}
+.vlink{font-size:10px;color:#F5A623;cursor:pointer;text-decoration:underline;text-underline-offset:2px;font-weight:700;margin-bottom:4px;display:inline-block;border:none;background:none;font-family:'Nunito',sans-serif}
+.price-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:2px}
+.pg{display:flex;align-items:center;gap:5px}
+.slbl{font-size:9px;color:#555;font-weight:700;background:#111;border:1px solid #2a2a2a;padding:1px 5px;border-radius:5px;text-transform:uppercase}
+.pnum{font-size:14px;font-weight:900;color:#fff}
+.add-btn{background:linear-gradient(135deg,#F5A623,#e8900a);color:#000;border:none;border-radius:7px;padding:4px 11px;font-size:11px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif}
+.add-btn:active{transform:scale(.93)}
+.qc{display:flex;align-items:center;gap:4px}
+.qb{width:24px;height:24px;border-radius:7px;border:1px solid #333;background:#222;color:#fff;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.qn{min-width:16px;text-align:center;font-size:13px;font-weight:800;color:var(--gold)}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:400;align-items:center;justify-content:center;padding:1.25rem}
+.overlay.open{display:flex}
+.item-modal-box{background:#1e1e1e;border-radius:16px;width:100%;max-width:340px;border:1px solid #333;max-height:85vh;overflow-y:auto;animation:popin .22s ease}
+@keyframes popin{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+.im-header{display:flex;align-items:flex-start;justify-content:space-between;padding:.85rem 1rem .55rem;border-bottom:1px solid #252525}
+.im-title{font-size:15px;font-weight:900;color:#fff;flex:1;margin-right:.5rem}
+.im-close{background:#2a2a2a;border:none;color:#888;width:28px;height:28px;border-radius:50%;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.im-body{padding:.65rem 1rem .9rem}
+.im-type{font-size:11px;color:#888;margin-bottom:.4rem}
+.im-seclbl{font-size:10px;font-weight:800;color:#666;text-transform:uppercase;letter-spacing:.5px;margin-bottom:.3rem}
+.im-opt{display:flex;align-items:center;justify-content:space-between;background:#141414;border:1px solid #222;border-radius:9px;padding:.5rem .7rem;margin-bottom:.3rem}
+.im-sz{font-size:12px;font-weight:700;color:#ccc}
+.im-right{display:flex;align-items:center;gap:8px}
+.im-price{font-size:14px;font-weight:900;color:var(--gold)}
+.cart-modal-box{background:#1e1e1e;border-radius:16px;width:100%;max-width:360px;border:1px solid #333;max-height:88vh;overflow-y:auto;display:flex;flex-direction:column;animation:popin .22s ease}
+.cm-header{display:flex;align-items:center;justify-content:space-between;padding:.8rem 1rem;border-bottom:1px solid #252525;flex-shrink:0}
+.cm-title{font-size:14px;font-weight:900;color:#fff}
+.cm-close{background:#2a2a2a;border:none;color:#888;width:28px;height:28px;border-radius:50%;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.cm-body{flex:1;overflow-y:auto;padding:.65rem 1rem}
+.cm-row{display:flex;align-items:center;gap:.4rem;padding:.4rem 0;border-bottom:1px solid #252525}
+.cm-row:last-child{border:none}
+.cm-name{flex:1;font-size:12px;font-weight:700;color:#ddd}
+.cm-price{font-size:13px;font-weight:900;color:var(--gold);min-width:48px;text-align:right}
+.cm-footer{padding:.7rem 1rem;border-top:1px solid #252525;flex-shrink:0}
+.cm-total{display:flex;justify-content:space-between;font-size:14px;font-weight:900;margin-bottom:.35rem}
+.del-bar{font-size:11px;padding:.35rem .65rem;border-radius:8px;margin-bottom:.5rem}
+.del-bar.ok{background:#052e16;color:#4ade80;border:1px solid #166534}
+.del-bar.need{background:#1a1000;color:#f59e0b;border:1px solid #854d0e}
+.flbl{font-size:10px;font-weight:800;color:#666;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px;margin-top:.45rem}
+.finput{width:100%;padding:.5rem .8rem;background:#111;border:1px solid #2a2a2a;border-radius:9px;color:#fff;font-size:13px;font-family:'Nunito',sans-serif;font-weight:700}
+.finput:focus{outline:none;border-color:var(--gold)}
+.ftextarea{width:100%;padding:.5rem .8rem;background:#111;border:1px solid #2a2a2a;border-radius:9px;color:#fff;font-size:12px;font-family:'Nunito',sans-serif;resize:none;height:60px}
+.ftextarea:focus{outline:none;border-color:var(--gold)}
+.order-btn{width:100%;padding:.8rem;background:linear-gradient(135deg,#F5A623,#e8900a);color:#000;border:none;border-radius:12px;font-size:15px;font-weight:900;cursor:pointer;font-family:'Nunito',sans-serif;display:flex;align-items:center;justify-content:center;gap:.4rem;margin-top:.6rem;letter-spacing:.2px}
+.order-btn:active{transform:scale(.97)}
+.empty-cart{text-align:center;padding:1.5rem 1rem;color:#555}
+.tbl-popup{display:none;position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:600;align-items:center;justify-content:center;padding:1.25rem}
+.tbl-popup.open{display:flex}
+.tbl-box{background:#1e1e1e;border-radius:18px;padding:1.25rem;width:100%;max-width:310px;border:1px solid #F5A623}
+.tbl-box h2{font-size:17px;font-weight:900;color:var(--gold);margin-bottom:.2rem}
+.tbl-box p{font-size:12px;color:#777;margin-bottom:.75rem}
+.tbl-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:.6rem}
+.tbl-btn{padding:.5rem;border-radius:8px;border:1px solid #2a2a2a;background:#111;color:#aaa;font-size:12px;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif;transition:all .2s}
+.tbl-btn.sel,.tbl-btn:hover{background:var(--gold);color:#000;border-color:var(--gold)}
+.tbl-custom{width:100%;padding:.55rem .85rem;background:#111;border:1px solid #2a2a2a;border-radius:9px;color:#fff;font-size:13px;font-family:'Nunito',sans-serif;font-weight:700;margin-bottom:.6rem}
+.tbl-custom:focus{outline:none;border-color:var(--gold)}
+.tbl-go{width:100%;padding:.75rem;background:linear-gradient(135deg,#F5A623,#e8900a);color:#000;border:none;border-radius:11px;font-size:14px;font-weight:900;cursor:pointer;font-family:'Nunito',sans-serif}
+.tbl-go:disabled{opacity:.35;cursor:not-allowed}
+.cart-bar{position:fixed;bottom:0;left:0;right:0;z-index:200;padding:.65rem 1rem;background:linear-gradient(135deg,#F5A623,#e8900a);display:flex;align-items:center;justify-content:space-between;transform:translateY(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);cursor:pointer;box-shadow:0 -4px 20px #F5A62333;border-radius:12px 12px 0 0}
+.cart-bar.show{transform:translateY(0)}
+.cb-left{display:flex;align-items:center;gap:.45rem}
+.cb-badge{background:#000;color:var(--gold);font-size:10px;font-weight:800;padding:2px 8px;border-radius:10px}
+.cb-txt{font-size:13px;font-weight:800;color:#000}
+.cb-total{font-size:15px;font-weight:900;color:#000}
+.success-screen{display:none;position:fixed;inset:0;background:#0d0d0d;z-index:700;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem}
+.success-screen.open{display:flex;animation:fadein .4s ease}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.ss-icon{font-size:70px;margin-bottom:.75rem;animation:pop .4s cubic-bezier(.175,.885,.32,1.275)}
+@keyframes pop{0%{transform:scale(0)}80%{transform:scale(1.15)}100%{transform:scale(1)}}
+.ss-title{font-size:24px;font-weight:900;color:var(--gold);margin-bottom:.3rem}
+.ss-sub{font-size:13px;color:#666;margin-bottom:.4rem}
+.ss-id{background:#1a1a00;border:1px solid var(--gold);border-radius:12px;padding:.5rem 1.4rem;font-size:16px;font-weight:900;color:var(--gold);margin:1rem auto;display:inline-block}
+.ss-table{font-size:14px;color:#888;margin-bottom:.25rem}
+.ss-more{padding:.7rem 1.6rem;background:linear-gradient(135deg,#F5A623,#e8900a);color:#000;border:none;border-radius:12px;font-size:14px;font-weight:900;cursor:pointer;margin-top:.5rem;font-family:'Nunito',sans-serif}
+.pb{padding-bottom:80px}
+</style>
+</head>
+<body>
+
+<div class="tbl-popup open" id="tblPopup">
+  <div class="tbl-box">
+    <h2>🪑 Apni Table Chuniye</h2>
+    <p>Table number select karo, phir order karo</p>
+    <div class="tbl-grid" id="tblGrid"></div>
+    <input class="tbl-custom" type="text" id="customTbl" placeholder="Ya likhiye: T-17, Hall, Terrace..." oninput="onCustomTbl(this.value)">
+    <button class="tbl-go" id="tblGo" onclick="confirmTable()" disabled>🍽 Menu Dekhein →</button>
+  </div>
+</div>
+
+<div class="header">
+  <div class="header-top">
+    <div class="brand-block">
+      <div class="brand-icon">🍽</div>
+      <div class="brand-name">
+        <div class="brand-main">P&R Cloud &amp; Restaurant</div>
+        <div class="brand-sub">Cloud Kitchen · Patna, Bihar</div>
+        <div class="brand-highlight"><span>★</span> FRESHLY MADE WITH LOVE</div>
+      </div>
+    </div>
+    <div class="table-pill" id="tablePill" style="display:none" onclick="document.getElementById('tblPopup').classList.add('open')">
+      🪑 <span id="tablePillTxt">—</span>
+    </div>
+  </div>
+  <div class="cat-strip" id="catStrip"></div>
+</div>
+
+<div class="hero">
+  <div class="hero-emoji">🍜</div>
+  <div class="hero-txt">
+    <div class="rname">P&R Cloud & Restaurant</div>
+    <div class="rtag">Pure Taste, Real Satisfaction! · Patna, Bihar</div>
+    <div class="free-tag">🛵 Free delivery on orders above ₹199</div>
+    <div class="leg-row">
+      <span class="leg"><span class="ldot" style="background:#16a34a22;border-color:#16a34a"></span>Veg</span>
+      <span class="leg"><span class="ldot" style="background:#dc262622;border-color:#dc2626"></span>Non-Veg</span>
+      <span class="leg">🌶 Spicy</span>
+    </div>
+  </div>
+</div>
+
+<div id="menuArea" class="pb"></div>
+
+<div class="overlay" id="itemOverlay" onclick="overlayClick(event,'itemOverlay')">
+  <div class="item-modal-box">
+    <div class="im-header">
+      <div class="im-title" id="imTitle"></div>
+      <button class="im-close" onclick="closeOverlay('itemOverlay')">✕</button>
+    </div>
+    <div class="im-body" id="imBody"></div>
+  </div>
+</div>
+
+<div class="overlay" id="cartOverlay" onclick="overlayClick(event,'cartOverlay')">
+  <div class="cart-modal-box">
+    <div class="cm-header">
+      <span class="cm-title">🛒 Aapka Order</span>
+      <button class="cm-close" onclick="closeOverlay('cartOverlay')">✕</button>
+    </div>
+    <div class="cm-body" id="cmBody"></div>
+    <div class="cm-footer" id="cmFooter"></div>
+  </div>
+</div>
+
+<div class="cart-bar" id="cartBar" onclick="openCartModal()">
+  <div class="cb-left">
+    <span class="cb-badge" id="cbBadge">0</span>
+    <span class="cb-txt" id="cbTxt">Cart Dekhein</span>
+  </div>
+  <span class="cb-total" id="cbTotal">₹0 →</span>
+</div>
+
+<div class="success-screen" id="successScreen">
+  <div class="ss-icon">✅</div>
+  <div class="ss-title">Order Ho Gaya!</div>
+  <div class="ss-sub">Aapka order kitchen ko bhej diya gaya hai</div>
+  <div class="ss-id" id="ssId">#ORD-000000</div>
+  <div class="ss-table" id="ssTable"></div>
+  <div style="font-size:12px;color:#555;margin-bottom:.5rem">Aaram se baithiye, khana ban raha hai 🍳</div>
+  <button class="ss-more" onclick="resetAll()">Aur Items Order Karein</button>
+</div>
+
+<script>
+const MENU={
+  chinese:{label:"🍜 Chinese",items:[
+    {n:"Veg Hakka Noodles",veg:true,spicy:false,price:{Half:99,Full:149}},
+    {n:"Veg Schezwan Noodles",veg:true,spicy:false,price:{Half:109,Full:159}},
+    {n:"Veg Fried Rice",veg:true,spicy:false,price:{Half:109,Full:159}},
+    {n:"Schezwan Fried Rice",veg:true,spicy:true,price:{Half:119,Full:169}},
+    {n:"Paneer Hakka Noodles",veg:true,spicy:false,price:{Half:129,Full:179}},
+    {n:"Paneer Schezwan Noodles",veg:true,spicy:false,price:{Half:139,Full:189}},
+    {n:"Paneer Fried Rice",veg:true,spicy:false,price:{Half:139,Full:189}},
+    {n:"Triple Schezwan Rice",veg:true,spicy:true,price:{Half:149,Full:199}},
+  ]},
+  momos:{label:"🥟 Momos",items:[
+    {n:"Veg Momos (8 Pcs)",veg:true,spicy:false,price:{Steam:89,Fry:99}},
+    {n:"Paneer Momos (8 Pcs)",veg:true,spicy:false,price:{Steam:99,Fry:109}},
+    {n:"Corn Cheese Momos (8 Pcs)",veg:true,spicy:false,price:{Steam:109,Fry:119}},
+    {n:"Chicken Momos (8 Pcs)",veg:false,spicy:true,price:{Steam:119,Fry:129}},
+  ]},
+  rolls:{label:"🌯 Rolls",items:[
+    {n:"Veg Roll",veg:true,spicy:false,price:{Single:69}},
+    {n:"Paneer Roll",veg:true,spicy:false,price:{Single:79}},
+    {n:"Egg Roll",veg:false,spicy:false,price:{Single:79}},
+    {n:"Chicken Roll",veg:false,spicy:false,price:{Single:89}},
+    {n:"Chicken Schezwan Roll",veg:false,spicy:true,price:{Single:99}},
+  ]},
+  burgers:{label:"🍔 Burgers",items:[
+    {n:"Aloo Tikki Burger",veg:true,spicy:false,price:{Single:69}},
+    {n:"Veg Cheese Burger",veg:true,spicy:false,price:{Single:79}},
+    {n:"Paneer Burger",veg:true,spicy:false,price:{Single:89}},
+    {n:"Chicken Burger",veg:false,spicy:false,price:{Single:99}},
+    {n:"Zinger Burger",veg:false,spicy:false,price:{Single:109}},
+  ]},
+  ricebowls:{label:"🍱 Rice Bowls",items:[
+    {n:"Veg Rice Bowl",veg:true,spicy:false,price:{Single:129}},
+    {n:"Paneer Rice Bowl",veg:true,spicy:false,price:{Single:149}},
+    {n:"Chicken Rice Bowl",veg:false,spicy:false,price:{Single:159}},
+  ]},
+  combos:{label:"⭐ Combos",items:[
+    {n:"Combo 1",desc:"Veg Noodles + Manchurian (4 Pcs)",veg:true,spicy:false,price:{Single:149}},
+    {n:"Combo 2",desc:"Paneer Roll + Fries + Coke",veg:true,spicy:false,price:{Single:149}},
+    {n:"Combo 3",desc:"Chicken Momos (6 Pcs) + Schezwan Fried Rice (Half)",veg:false,spicy:false,price:{Single:179}},
+  ]},
+  addons:{label:"➕ Add-ons",items:[
+    {n:"Manchurian (4 Pcs)",veg:true,spicy:false,price:{Single:59}},
+    {n:"French Fries",veg:true,spicy:false,price:{Single:69}},
+    {n:"Cheese Slice",veg:true,spicy:false,price:{Single:20}},
+    {n:"Extra Schezwan",veg:true,spicy:true,price:{Single:20}},
+    {n:"Extra Mayonnaise",veg:true,spicy:false,price:{Single:20}},
+    {n:"Coke (250ml)",veg:true,spicy:false,price:{Single:30}},
+  ]},
+};
+
+let currentCat="chinese",cart=[],tableNo="",selTable="",orderNote="",currentItemEnc="";
+
+(function(){
+  const g=document.getElementById("tblGrid");
+  for(let i=1;i<=16;i++){
+    const b=document.createElement("button");
+    b.className="tbl-btn";b.textContent="T"+i;
+    b.onclick=()=>pickTable("T"+i,b);
+    g.appendChild(b);
+  }
+})();
+
+function pickTable(t,btn){selTable=t;document.querySelectorAll(".tbl-btn").forEach(b=>b.classList.remove("sel"));btn.classList.add("sel");document.getElementById("customTbl").value="";document.getElementById("tblGo").disabled=false;}
+function onCustomTbl(v){selTable=v.trim();document.querySelectorAll(".tbl-btn").forEach(b=>b.classList.remove("sel"));document.getElementById("tblGo").disabled=!selTable;}
+function confirmTable(){if(!selTable)return;tableNo=selTable;document.getElementById("tblPopup").classList.remove("open");document.getElementById("tablePill").style.display="flex";document.getElementById("tablePillTxt").textContent=tableNo;}
+
+const urlT=new URLSearchParams(window.location.search).get("table");
+if(urlT){tableNo=urlT;selTable=urlT;document.getElementById("tblPopup").classList.remove("open");document.getElementById("tablePill").style.display="flex";document.getElementById("tablePillTxt").textContent=urlT;}
+
+function k(n,sz){return n+"__"+sz;}
+function getQty(n,sz){const e=cart.find(c=>c.key===k(n,sz));return e?e.qty:0;}
+function esc(s){return s.replace(/\\/g,"\\\\").replace(/'/g,"\\'");}
+
+function changeQty(n,sz,price,veg,d){
+  const key=k(n,sz);let i=cart.findIndex(c=>c.key===key);
+  if(i===-1){if(d<1)return;cart.push({key,name:n+(sz!=="Single"?" ("+sz+")":""),price,qty:1,veg});}
+  else{cart[i].qty+=d;if(cart[i].qty<=0)cart.splice(i,1);}
+  renderMenu();updateBar();
+  if(document.getElementById("itemOverlay").classList.contains("open"))openItemModal(currentItemEnc);
+  if(document.getElementById("cartOverlay").classList.contains("open"))openCartModal();
+}
+
+function renderCats(){
+  document.getElementById("catStrip").innerHTML=Object.entries(MENU).map(([k,v])=>
+    `<button class="cat-pill${k===currentCat?" active":""}" onclick="selCat('${k}')">${v.label}</button>`
+  ).join("");
+}
+function selCat(cat){currentCat=cat;renderCats();renderMenu();}
+
+function renderMenu(){
+  renderCats();
+  const items=MENU[currentCat].items;
+  document.getElementById("menuArea").innerHTML=`<div class="section">
+    <div class="sec-head"><span class="sec-title">${MENU[currentCat].label}</span><div class="sec-line"></div><span class="sec-count">${items.length}</span></div>
+    ${items.map(item=>{
+      const sizes=Object.keys(item.price);
+      const dc=item.veg?"veg":"nonveg";
+      const enc=encodeURIComponent(JSON.stringify(item));
+      let priceHtml=sizes.map(sz=>{
+        const pv=item.price[sz];const q=getQty(item.n,sz);
+        const lbl=sizes.length>1?`<span class="slbl">${sz}</span>`:"";
+        const ctrl=q===0?`<button class="add-btn" onclick="changeQty('${esc(item.n)}','${sz}',${pv},${item.veg},1)">ADD +</button>`
+          :`<div class="qc"><button class="qb" onclick="changeQty('${esc(item.n)}','${sz}',${pv},${item.veg},-1)">−</button><span class="qn">${q}</span><button class="qb" onclick="changeQty('${esc(item.n)}','${sz}',${pv},${item.veg},1)">+</button></div>`;
+        return `<div class="pg">${lbl}<span class="pnum">₹${pv}</span>${ctrl}</div>`;
+      }).join("");
+      return `<div class="item-card">
+        <div class="item-header"><div class="tdot ${dc}"></div><span class="iname">${item.n}</span></div>
+        ${item.spicy?'<span class="stag">🌶 Spicy</span>':""}
+        ${item.desc?`<div class="idesc">${item.desc}</div>`:""}
+        <button class="vlink" onclick="openItemModal('${enc}')">View Item ›</button>
+        <div class="price-row">${priceHtml}</div>
+      </div>`;
+    }).join("")}
+  </div>`;
+}
+
+function openItemModal(enc){
+  currentItemEnc=enc;
+  const item=JSON.parse(decodeURIComponent(enc));
+  const sizes=Object.keys(item.price);
+  document.getElementById("imTitle").textContent=item.n;
+  document.getElementById("imBody").innerHTML=`
+    <div class="im-type">${item.veg?"🟢 Veg":"🔴 Non-Veg"}${item.spicy?" · 🌶 Spicy":""}</div>
+    ${item.desc?`<div style="font-size:11px;color:#666;margin-bottom:.4rem">${item.desc}</div>`:""}
+    <div class="im-seclbl">Size & Price</div>
+    ${sizes.map(sz=>{
+      const pv=item.price[sz];const q=getQty(item.n,sz);
+      const ctrl=q===0?`<button class="add-btn" style="font-size:12px" onclick="changeQty('${esc(item.n)}','${sz}',${pv},${item.veg},1)">Add ₹${pv}</button>`
+        :`<div class="qc"><button class="qb" onclick="changeQty('${esc(item.n)}','${sz}',${pv},${item.veg},-1)">−</button><span class="qn">${q}</span><button class="qb" onclick="changeQty('${esc(item.n)}','${sz}',${pv},${item.veg},1)">+</button></div>`;
+      return `<div class="im-opt"><span class="im-sz">${sz==="Single"?"Regular":sz}</span><div class="im-right"><span class="im-price">₹${pv}</span>${ctrl}</div></div>`;
+    }).join("")}`;
+  document.getElementById("itemOverlay").classList.add("open");
+}
+
+function openCartModal(){
+  const total=cart.reduce((s,c)=>s+c.price*c.qty,0);
+  const count=cart.reduce((s,c)=>s+c.qty,0);
+  if(count===0){
+    document.getElementById("cmBody").innerHTML=`<div class="empty-cart"><div style="font-size:40px">🛒</div><div style="font-size:13px;margin-top:.5rem">Cart khaali hai</div></div>`;
+    document.getElementById("cmFooter").innerHTML="";
+  } else {
+    document.getElementById("cmBody").innerHTML=cart.map(c=>{
+      const p=c.key.split("__");const nm=esc(p[0]);const sz=p[1];
+      return `<div class="cm-row"><span class="cm-name">${c.name}</span>
+        <div class="qc" style="gap:3px">
+          <button class="qb" style="width:22px;height:22px;font-size:13px" onclick="changeQty('${nm}','${sz}',${c.price},${c.veg},-1)">−</button>
+          <span class="qn" style="font-size:12px">${c.qty}</span>
+          <button class="qb" style="width:22px;height:22px;font-size:13px" onclick="changeQty('${nm}','${sz}',${c.price},${c.veg},1)">+</button>
+        </div>
+        <span class="cm-price">₹${c.price*c.qty}</span></div>`;
+    }).join("");
+    const del=total>=199?"✅ Free delivery!":"Add ₹"+(199-total)+" for free delivery";
+    document.getElementById("cmFooter").innerHTML=`
+      <div class="cm-total"><span>Total</span><span style="color:var(--gold)">₹${total}</span></div>
+      <div class="del-bar ${total>=199?"ok":"need"}">${del}</div>
+      <div class="flbl">Table Number</div>
+      <input class="finput" type="text" value="${tableNo}" oninput="tableNo=this.value" placeholder="Table number">
+      <div class="flbl">Special Instructions</div>
+      <textarea class="ftextarea" placeholder="Less spicy, no onion..." oninput="orderNote=this.value">${orderNote}</textarea>
+      <button class="order-btn" onclick="placeOrder()"><span style="font-size:18px">🛒</span> ORDER NOW</button>
+      <div style="font-size:10px;color:#444;text-align:center;margin-top:.4rem">Order seedha kitchen ko jaata hai</div>`;
+  }
+  document.getElementById("cartOverlay").classList.add("open");
+}
+
+function updateBar(){
+  const total=cart.reduce((s,c)=>s+c.price*c.qty,0);
+  const count=cart.reduce((s,c)=>s+c.qty,0);
+  const bar=document.getElementById("cartBar");
+  if(count===0){bar.classList.remove("show");return;}
+  bar.classList.add("show");
+  document.getElementById("cbBadge").textContent=count;
+  document.getElementById("cbTxt").textContent=count+" item"+(count>1?"s":"");
+  document.getElementById("cbTotal").textContent="₹"+total+" →";
+}
+
+function closeOverlay(id){document.getElementById(id).classList.remove("open");}
+function overlayClick(e,id){if(e.target===document.getElementById(id))closeOverlay(id);}
+
+function placeOrder(){
+  if(!cart.length)return;
+  if(!tableNo.trim()){alert("Table number daalna zaroori hai!");return;}
+  const total=cart.reduce((s,c)=>s+c.price*c.qty,0);
+  const orderId="ORD-"+Date.now().toString().slice(-6);
+  const ts=new Date().toLocaleTimeString("hi-IN",{hour:"2-digit",minute:"2-digit"});
+  const order={orderId,table:tableNo,restaurant:"P&R Cloud & Restaurant",items:[...cart],total,note:orderNote,time:ts,status:"New",timestamp:Date.now()};
+  try{let s=JSON.parse(localStorage.getItem("crm_orders")||"[]");s.unshift(order);localStorage.setItem("crm_orders",JSON.stringify(s));}catch(e){}
+  closeOverlay("cartOverlay");
+  document.getElementById("ssId").textContent="#"+orderId;
+  document.getElementById("ssTable").textContent="🪑 Table: "+tableNo;
+  document.getElementById("successScreen").classList.add("open");
+}
+
+function resetAll(){cart=[];orderNote="";document.getElementById("successScreen").classList.remove("open");updateBar();renderMenu();}
+
+renderMenu();
+</script>
+</body>
+</html>
